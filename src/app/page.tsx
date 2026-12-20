@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
 
-import Chip from "./component-library/Chip";
 import ExperienceTimeline from "./component-library/ExperienceTimeline";
 import Footer from "./component-library/Footer";
 import Hero from "./component-library/Hero";
 import ProjectsSection from "./component-library/ProjectsSection";
+import Section from "./component-library/Section";
+import SkillsSection from "./component-library/SkillsSection";
 import { useTheme } from "./context/ThemeContext";
 import { experiences } from "./data/experiences";
 
@@ -14,41 +15,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const isDark = theme === "dusk";
 
-  const languages = [
-    "Python",
-    "Java",
-    "TypeScript",
-    "JavaScript",
-    "PostgreSQL",
-    "MSSQL",
-    "MongoDB",
-    "HTML/CSS",
-  ];
-
-  const technologies = [
-    "React",
-    "Next.js",
-    "Node.js",
-    "FastAPI",
-    "Express.js",
-    "Flask",
-    "PyTest",
-    "NumPy",
-    "Tailwind CSS",
-  ];
-
-  const tools = [
-    "Git",
-    "Docker",
-    "AWS",
-    "REST APIs",
-    "WebSockets",
-    "RAG",
-    "Claude Code",
-    "OpenAI API",
-  ];
-
-  const navLinks = ["Skills", "Projects", "Experience"];
+  const navLinks = ["Skills", "Experience", "Projects"];
 
   return (
     <>
@@ -95,7 +62,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="sticky top-0 z-50 md:hidden navbar bg-base-100 border-b border-base-300 transition-colors">
+      <div className="sticky top-0 z-50 md:hidden navbar bg-base-100 px-6 border-b border-base-300 transition-colors">
         <div className="navbar-start">
           <span className="font-display text-base font-semibold tracking-tight text-base-content">
             Erik Mauricio
@@ -180,48 +147,15 @@ export default function Home() {
         </ul>
       )}
 
-      <Hero />
-
-      <section
-        id="experience"
-        className="w-full bg-base-100 px-8 py-16 transition-colors"
-      >
-        <div className="max-w-4xl mx-auto">
-          <h2 className="font-display font-bold text-4xl mb-2 text-base-content">
-            What I&apos;ve done
-          </h2>
-          <ExperienceTimeline experiences={experiences} />
-        </div>
-      </section>
-
       <main className="w-full bg-base-100 font-sans transition-colors">
-        <ProjectsSection />
-
-        <section id="skills" className="w-full px-8 py-16">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="font-display font-bold text-4xl mb-2 text-base-content">
-              What I use
-            </h2>
-          
-            <div className="space-y-5">
-              {[
-                { label: "Programming Languages", items: languages },
-                { label: "Frameworks & Libraries", items: technologies },
-                { label: "Tools and AI", items: tools },
-              ].map(({ label, items }) => (
-                <div key={label}>
-                  <p className="mb-2 font-bold text-base-content/80">{label}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {items.map((item, i) => (
-                      <Chip skill={item} key={i} />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+        <Hero />
+        <SkillsSection />
+        <Section id="experience" title="What I've done">
+          <div className="mx-auto max-w-7xl">
+            <ExperienceTimeline experiences={experiences} />
           </div>
-        </section>
-
+        </Section>
+        <ProjectsSection />
         <Footer />
       </main>
     </>

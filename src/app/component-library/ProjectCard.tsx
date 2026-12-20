@@ -26,7 +26,7 @@ export default function ProjectCard({ project, variant = "grid" }: ProjectCardPr
           />
         </div>
         <div className="flex flex-1 flex-col gap-3 p-6">
-          <h3 className="card-title font-display text-base text-base-content">
+          <h3 className="card-title font-display text-lg text-base-content">
             {project.title}
           </h3>
           <p
@@ -45,7 +45,7 @@ export default function ProjectCard({ project, variant = "grid" }: ProjectCardPr
               target="_blank"
               rel="noreferrer"
               draggable={false}
-              className="btn btn-outline btn-sm"
+              className="btn btn-outline btn-sm rounded-full"
             >
               Github
             </a>
@@ -55,7 +55,7 @@ export default function ProjectCard({ project, variant = "grid" }: ProjectCardPr
                 target="_blank"
                 rel="noreferrer"
                 draggable={false}
-                className="btn btn-outline btn-sm"
+                className="btn btn-outline btn-sm rounded-full"
               >
                 Live
               </a>

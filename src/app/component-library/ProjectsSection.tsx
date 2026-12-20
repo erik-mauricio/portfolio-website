@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
+import Section from "./Section";
 import SpatialCarousel from "./SpatialCarousel";
 
 type View = "spatial" | "grid";
@@ -37,11 +38,11 @@ export default function ProjectsSection() {
   const view = useSyncExternalStore<View>(subscribe, getView, () => "spatial");
 
   return (
-    <section id="projects" className="w-full overflow-x-clip px-8 py-16">
-      <div className="mx-auto flex max-w-4xl flex-wrap items-end justify-between gap-4">
-        <h2 className="font-display text-4xl font-bold text-base-content">
-          What I&apos;ve Built
-        </h2>
+    <Section
+      id="projects"
+      title="What I've built"
+      className="overflow-x-clip"
+      actions={
         <div role="tablist" aria-label="Project layout" className="tabs tabs-box tabs-sm">
           {VIEWS.map((v) => (
             <button
@@ -57,25 +58,25 @@ export default function ProjectsSection() {
             </button>
           ))}
         </div>
-      </div>
-
+      }
+    >
       <div
         id="projects-view"
         role="tabpanel"
         key={view}
-        className="mt-4 motion-safe:animate-[projects-fade_250ms_ease-out]"
+        className="motion-safe:animate-[projects-fade_250ms_ease-out]"
       >
         {view === "spatial" ? (
-          <div className="-mx-8">
+          <div className="-mx-6 sm:-mx-8 lg:-mx-12">
             <SpatialCarousel projects={projects} />
           </div>
         ) : (
-          <div className="mx-auto flex max-w-4xl flex-wrap gap-4">
+          <div className="mx-auto flex max-w-7xl flex-wrap gap-4">
             {projects.map((project, i) => (
               <Reveal
                 key={project.title}
                 delay={(i % 2) * 100}
-                className="flex w-full lg:w-[calc(50%-0.5rem)]"
+                className="flex w-full lg:w-[calc(50%-0.5rem)] xl:w-[calc((100%-2rem)/3)]"
               >
                 <ProjectCard project={project} variant="grid" />
               </Reveal>
@@ -83,6 +84,6 @@ export default function ProjectsSection() {
           </div>
         )}
       </div>
-    </section>
+    </Section>
   );
 }

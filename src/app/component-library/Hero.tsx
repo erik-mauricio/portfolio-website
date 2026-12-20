@@ -27,19 +27,19 @@ const links = [
 
 export default function Hero() {
   return (
-    <section id="about" className="w-full scroll-mt-20 bg-base-100 px-4 pb-16 pt-24 sm:px-8 sm:pt-28">
+    <section id="about" className="w-full scroll-mt-20 bg-base-100 px-6 pb-10 pt-24 sm:px-8 sm:pt-28 lg:px-12">
       <PapelPicado flags={flags} />
 
-      <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-5 text-center">
+      <div className="mx-auto mt-8 flex max-w-7xl flex-col items-start gap-5">
         <h1 className="font-display text-5xl font-bold text-base-content sm:text-6xl">
           Erik Mauricio
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-base-content/80">
-          Hi! I'm a junior at Cornell studying Computer Science. I like Applied AI, NLP, and Full-Stack 
+          Hi! I&apos;m a junior at Cornell studying Computer Science. I like Applied AI, NLP, and Full-Stack 
           Development. Currently seeking a Winter/Summer 2027 software
           engineering internship.
         </p>
-        <div className="flex flex-wrap justify-center gap-2">
+        <div className="flex flex-wrap gap-2">
           {links.map(({ label, href, icon: Icon, external }) => (
             <a
               key={label}

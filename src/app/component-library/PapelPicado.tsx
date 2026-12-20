@@ -130,7 +130,7 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
         onPointerLeave={() => {
           lastPointerRef.current = null;
         }}
-        className="relative mx-auto w-full max-w-5xl px-4 sm:px-8"
+        className="relative mx-auto w-full max-w-7xl"
       >
         {/* The string the flags hang from */}
         <svg
@@ -249,10 +249,10 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
         </ul>
       </div>
 
-      <div className="mt-8 flex flex-col items-center gap-2">
+      <div className="mx-auto mt-8 flex max-w-7xl flex-col items-start gap-2">
         <p
           aria-live="polite"
-          className="min-h-6 text-center font-mono text-sm text-base-content/80"
+          className="min-h-6 font-mono text-sm text-base-content/80"
         >
           {openIndex !== null
             ? flags[openIndex].fact
@@ -274,7 +274,7 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
               } ${found.has(i) ? "bg-primary" : "bg-base-300"}`}
             />
           ))}
-          <span className="ml-1 font-mono text-xs text-base-content/60">
+          <span className="ml-1 font-mono text-xs text-base-content/70">
             {found.size}/<span className="sm:hidden">{Math.min(MOBILE_FLAGS, flags.length)}</span>
             <span className="hidden sm:inline">{flags.length}</span>
           </span>

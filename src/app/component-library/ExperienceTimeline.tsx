@@ -65,7 +65,7 @@ export default function ExperienceTimeline({
   }, []);
 
   return (
-    <div className="relative mt-6">
+    <div className="relative">
       {/* Rail and its scroll-linked fill */}
       <div
         aria-hidden="true"
@@ -85,7 +85,7 @@ export default function ExperienceTimeline({
               {exp.isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-0.5 top-[7px] size-3.5 rounded-full bg-primary opacity-0 motion-safe:group-data-revealed/reveal:animate-[timeline-pulse_1.4s_ease-out_350ms_2_both]"
+                  className="absolute left-0.5 top-[7px] size-3.5 rotate-45 rounded-[2px] bg-primary opacity-0 motion-safe:group-data-revealed/reveal:animate-[timeline-pulse_1.4s_ease-out_350ms_2_both]"
                 />
               )}
               <span
@@ -93,10 +93,10 @@ export default function ExperienceTimeline({
                   dotsRef.current[i] = el;
                 }}
                 aria-hidden="true"
-                className={`absolute left-0.5 top-[7px] size-3.5 rounded-full border-2 transition-colors duration-200 ${
+                className={`absolute left-0.5 top-[7px] size-3.5 border-2 transition-colors duration-200 ${
                   exp.isActive
-                    ? "border-primary bg-primary"
-                    : "border-base-300 bg-base-100 data-lit:border-primary"
+                    ? "rotate-45 rounded-[2px] border-primary bg-primary"
+                    : "rounded-full border-base-300 bg-base-100 data-lit:border-primary"
                 }`}
               />
 
@@ -107,7 +107,7 @@ export default function ExperienceTimeline({
                 </h3>
                 <span
                   className={`shrink-0 font-mono text-sm ${
-                    exp.isActive ? "text-primary" : "text-base-content/60"
+                    exp.isActive ? "text-primary" : "text-base-content/70"
                   }`}
                 >
                   {exp.date}
@@ -115,11 +115,11 @@ export default function ExperienceTimeline({
                 </span>
               </div>
 
-              <p className="mt-1 text-xs uppercase tracking-widest text-base-content/60">
+              <p className="mt-1 text-xs uppercase tracking-widest text-base-content/70">
                 {exp.subtitle}
               </p>
 
-              <p className="mt-3 text-base leading-relaxed text-base-content/80">
+              <p className="mt-3 max-w-3xl text-base leading-relaxed text-base-content/80">
                 <Description text={exp.description} />
               </p>
             </Reveal>
