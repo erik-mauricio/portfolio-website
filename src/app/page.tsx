@@ -4,6 +4,7 @@ import { useState } from "react";
 import Chip from "./component-library/Chip";
 import ExperienceTimeline from "./component-library/ExperienceTimeline";
 import Footer from "./component-library/Footer";
+import Hero from "./component-library/Hero";
 import ProjectsSection from "./component-library/ProjectsSection";
 import { useTheme } from "./context/ThemeContext";
 import { experiences } from "./data/experiences";
@@ -178,6 +179,8 @@ export default function Home() {
           ))}
         </ul>
       )}
+
+      <Hero />
 
       <section
         id="experience"

@@ -85,40 +85,6 @@ html {
   }
 }
 
-/* ---------- Sticker hero ---------- */
-
-@theme inline {
-  --font-hand: var(--font-hand-gaegu);
-}
-
-/* Faint paper grain, works on both themes */
-.paper-texture {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Ragged edges for the title band */
-.torn-paper {
-  clip-path: polygon(
-    1% 12%, 6% 4%, 13% 9%, 21% 2%, 30% 7%, 38% 1%, 47% 6%, 56% 0%, 65% 6%,
-    73% 2%, 82% 8%, 90% 2%, 97% 9%, 100% 30%, 98% 52%, 100% 76%, 97% 93%,
-    89% 98%, 80% 93%, 71% 100%, 62% 95%, 53% 100%, 44% 94%, 35% 99%, 26% 94%,
-    17% 100%, 9% 94%, 2% 97%, 0% 78%, 2% 55%, 0% 32%
-  );
-}
-
-/* White die-cut outline plus a soft shadow, like a sticker */
-.sticker {
-  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
-    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
-    drop-shadow(0 6px 6px rgb(0 0 0 / 0.28));
-}
-
-.me-disc {
-  box-shadow:
-    0 0 0 5px #f6ebdd,
-    0 10px 20px rgb(0 0 0 / 0.3);
-}
-
 /* ---------- Projects view switch ---------- */
 
 @keyframes projects-fade {
@@ -150,5 +116,33 @@ html {
   100% {
     transform: scale(2.4);
     opacity: 0;
+  }
+}
+
+/* ---------- Papel picado hero ---------- */
+
+/* Half-flip and back: shows the flag has a reverse side */
+@keyframes papel-peek {
+  0%,
+  70%,
+  100% {
+    transform: rotateY(0deg);
+  }
+  80% {
+    transform: rotateY(55deg);
+  }
+  90% {
+    transform: rotateY(-8deg);
+  }
+}
+
+/* Pointer tapping up at a flag */
+@keyframes papel-tap {
+  0%,
+  100% {
+    transform: translate(-25%, 0) scale(1);
+  }
+  45% {
+    transform: translate(-25%, -8px) scale(0.92);
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Gaegu, Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./context/ThemeContext";
 
@@ -12,13 +12,6 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["500", "700"],
   variable: "--font-display-sg",
-  display: "swap",
-});
-
-const gaegu = Gaegu({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-hand-gaegu",
   display: "swap",
 });
 
@@ -64,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dusk"
-      className={`${inter.className} ${spaceGrotesk.variable} ${gaegu.variable} h-full antialiased`}
+      className={`${inter.className} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-base-100 text-base-content">
         <ThemeProvider>{children}</ThemeProvider>
