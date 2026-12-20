@@ -71,9 +71,9 @@ export default function Hero() {
                 key={label}
                 href={href}
                 {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="btn btn-outline btn-sm max-sm:[--size:2.75rem] rounded-full max-sm:px-4"
+                className="btn btn-outline btn-sm max-sm:[--size:2.75rem] max-sm:[--fontsize:0.875rem] rounded-full max-sm:px-4"
               >
-                <Icon className="size-4" aria-hidden="true" />
+                <Icon className="size-4 max-sm:size-5" aria-hidden="true" />
                 {label}
               </a>
             ))}

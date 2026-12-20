@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
 import { Project } from "../data/projects";
 import ProjectCard from "./ProjectCard";
@@ -308,18 +309,18 @@ export default function SpatialCarousel({ projects }: { projects: Project[] }) {
         <button
           type="button"
           onClick={() => step(-1)}
-          className="btn btn-circle btn-ghost btn-sm max-sm:[--size:2.75rem]"
+          className="btn btn-circle btn-outline btn-sm max-sm:[--size:2.75rem]"
           aria-label="Previous project"
         >
-          ←
+          <FiArrowLeft className="size-4 max-sm:size-5" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={() => step(1)}
-          className="btn btn-circle btn-ghost btn-sm max-sm:[--size:2.75rem]"
+          className="btn btn-circle btn-outline btn-sm max-sm:[--size:2.75rem]"
           aria-label="Next project"
         >
-          →
+          <FiArrowRight className="size-4 max-sm:size-5" aria-hidden="true" />
         </button>
       </div>
     </div>

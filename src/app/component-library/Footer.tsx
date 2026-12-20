@@ -87,7 +87,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="btn btn-outline btn-xs max-sm:[--size:2.75rem] rounded-full font-mono text-xs font-normal max-sm:px-4"
+                className="btn btn-outline btn-xs max-sm:[--size:2.75rem] max-sm:[--fontsize:0.875rem] rounded-full font-mono text-xs font-normal max-sm:px-4 max-sm:text-sm"
                 aria-label={copied ? "Email copied" : "Copy email address"}
               >
                 {copied ? "copied ✓" : "copy"}
@@ -111,7 +111,7 @@ export default function Footer() {
                 {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                 className="btn btn-circle btn-outline max-sm:[--size:2.75rem] transition-transform hover:-translate-y-0.5"
               >
-                <Icon className="size-5" aria-hidden="true" />
+                <Icon className="size-5 max-sm:size-6" aria-hidden="true" />
               </a>
             ))}
           </nav>
