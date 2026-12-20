@@ -19,6 +19,9 @@ const TONES = [
 const MOBILE_FLAGS = 5;
 /** The flag that demonstrates flipping and carries the tap hint (visible on phones too). */
 const HINT_FLAG = 2;
+/** The one-time demo flip: when it starts after load, and how long it stays open (ms). */
+const DEMO_DELAY = 1400;
+const DEMO_HOLD = 2200;
 
 const FLAG_PATH =
   "M0 0 H100 V112 L91.7 125 L83.3 112 L75 125 L66.7 112 L58.3 125 L50 112 L41.7 125 L33.3 112 L25 125 L16.7 112 L8.3 125 L0 112 Z";
@@ -67,6 +70,26 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [found, setFound] = useState<Set<number>>(() => new Set());
   const touched = found.size > 0;
+  const userActedRef = useRef(false);
+
+  // Once, shortly after load: flip the hint flag over to show its word and
+  // fact, then flip it back, so visitors see what clicking does.
+  useEffect(() => {
+    if (prefersReducedMotion() || HINT_FLAG >= flags.length) return;
+    const open = window.setTimeout(() => {
+      if (userActedRef.current) return;
+      setOpenIndex(HINT_FLAG);
+      stateRef.current[HINT_FLAG].velocity += 1;
+    }, DEMO_DELAY);
+    const close = window.setTimeout(() => {
+      if (userActedRef.current) return;
+      setOpenIndex((current) => (current === HINT_FLAG ? null : current));
+    }, DEMO_DELAY + DEMO_HOLD);
+    return () => {
+      window.clearTimeout(open);
+      window.clearTimeout(close);
+    };
+  }, [flags.length]);
 
   // Spring each flag back to hanging straight, with a faint breeze.
   useEffect(() => {
@@ -118,6 +141,7 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
   };
 
   const toggle = (i: number) => {
+    userActedRef.current = true;
     setOpenIndex((current) => (current === i ? null : i));
     setFound((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
     stateRef.current[i].velocity += 1;
@@ -194,10 +218,6 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
                         open
                           ? "[transform:rotateY(180deg)]"
                           : "group-hover:[transform:rotateY(32deg)] group-focus-visible:[transform:rotateY(32deg)]"
-                      } ${
-                        i === HINT_FLAG && !touched && !open
-                          ? "motion-safe:animate-[papel-peek_3.2s_ease-in-out_1.6s_infinite]"
-                          : ""
                       }`}
                     >
                       {/* Front: cut-paper pattern */}
@@ -249,36 +269,13 @@ export default function PapelPicado({ flags }: { flags: PapelFlag[] }) {
         </ul>
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-7xl flex-col items-start gap-2">
+      <div className="mx-auto mt-8 max-w-7xl">
         <p
           aria-live="polite"
           className="min-h-6 font-mono text-sm text-base-content/80"
         >
-          {openIndex !== null
-            ? flags[openIndex].fact
-            : touched
-              ? "flip another"
-              : "tap a flag to flip it"}
+          {openIndex !== null ? flags[openIndex].fact : ""}
         </p>
-        {/* Discovery progress */}
-        <div
-          className="flex items-center gap-1.5"
-          role="img"
-          aria-label={`${found.size} of ${flags.length} flags flipped`}
-        >
-          {flags.map((flag, i) => (
-            <span
-              key={flag.word}
-              className={`size-2 rounded-full transition-colors duration-300 ${
-                i >= MOBILE_FLAGS ? "hidden sm:block" : ""
-              } ${found.has(i) ? "bg-primary" : "bg-base-300"}`}
-            />
-          ))}
-          <span className="ml-1 font-mono text-xs text-base-content/70">
-            {found.size}/<span className="sm:hidden">{Math.min(MOBILE_FLAGS, flags.length)}</span>
-            <span className="hidden sm:inline">{flags.length}</span>
-          </span>
-        </div>
       </div>
     </div>
   );

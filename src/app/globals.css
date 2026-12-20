@@ -121,21 +121,6 @@ html {
 
 /* ---------- Papel picado hero ---------- */
 
-/* Half-flip and back: shows the flag has a reverse side */
-@keyframes papel-peek {
-  0%,
-  70%,
-  100% {
-    transform: rotateY(0deg);
-  }
-  80% {
-    transform: rotateY(55deg);
-  }
-  90% {
-    transform: rotateY(-8deg);
-  }
-}
-
 /* Pointer tapping up at a flag */
 @keyframes papel-tap {
   0%,

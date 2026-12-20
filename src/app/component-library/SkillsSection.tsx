@@ -9,11 +9,11 @@ const groups = [
   },
   {
     label: "Frameworks and libraries",
-    items: ["React", "Next.js", "Node.js", "FastAPI", "Express.js", "Flask", "PyTest", "NumPy", "Tailwind CSS"],
+    items: ["React", "Next.js", "Node.js", "Express.js", "Flask", "PyTest", "Tailwind CSS"],
   },
   {
     label: "Tools and AI",
-    items: ["Git", "Docker", "AWS", "REST APIs", "WebSockets", "RAG", "Claude Code", "OpenAI API"],
+    items: ["Git", "Docker", "AWS", "REST APIs", "WebSockets", "RAG", "Claude Code"],
   },
 ];
 
