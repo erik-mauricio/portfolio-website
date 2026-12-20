@@ -2,10 +2,10 @@
 import { useState } from "react";
 
 import Chip from "./component-library/Chip";
-import ExperienceInfo from "./component-library/ExperienceInfo";
+import ExperienceTimeline from "./component-library/ExperienceTimeline";
 import ProjectsSection from "./component-library/ProjectsSection";
-import Reveal from "./component-library/Reveal";
 import { useTheme } from "./context/ThemeContext";
+import { experiences } from "./data/experiences";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
@@ -44,53 +44,6 @@ export default function Home() {
     "RAG",
     "Claude Code",
     "OpenAI API",
-  ];
-
-  const experiences = [
-    {
-      company: "County of Orange",
-      title: "Data Engineer Intern",
-      subtitle: "Santa Ana, CA",
-      date: "May 2026 – Aug. 2026",
-      isActive: false,
-      description: [
-        "Built a full-stack Next.js data intake app with SSO, eliminating 60+ hours of annual Excel cleanup across 100 performance measures, and designed a normalized MSSQL database powering a real-time Power BI dashboard for 3M residents.",
-      ],
-      techStack: ["Next.js", "MSSQL", "Power BI"],
-    },
-    {
-      company: "Cornell Hack4Impact",
-      title: "Software Developer",
-      subtitle: "ITHACA, NY",
-      date: "Aug. 2025 – Present",
-      isActive: true,
-      description: [
-        "Build full-stack features for Rethink Food's nonprofit platform, including Next.js map components and Mapbox-powered views for 204 partner organizations, plus a Deck.gl visualization modeling food distribution serving 30K meals weekly.",
-      ],
-      techStack: ["Next.js", "Mapbox GL", "Deck.gl"],
-    },
-    {
-      company: "Cornell University",
-      title: "Web Development Undergraduate Teaching Assistant",
-      subtitle: "INFO 2300 · FULL-STACK DEV",
-      date: "Aug. 2025 – Present",
-      isActive: true,
-      description: [
-        "Lead weekly labs and office hours across 3 terms for 40+ students, supporting full-stack development exercises and projects.",
-      ],
-      techStack: ["React", "Node", "Express", "MongoDB"],
-    },
-    {
-      company: "SHPE",
-      title: "Corporate Chair",
-      subtitle: "ITHACA, NY · STUDENT ORG",
-      date: "May 2026 – Present",
-      isActive: true,
-      description: [
-        "Secured 4 corporate sponsorships and planned 3 recruiting and professional development events through outreach to 80+ companies.",
-      ],
-      techStack: [],
-    },
   ];
 
   const navLinks = ["Skills", "Projects", "Experience"];
@@ -233,22 +186,7 @@ export default function Home() {
           <h2 className="font-display font-bold text-4xl mb-2 text-base-content">
             What I&apos;ve done
           </h2>
-          
-          <div className="divide-y divide-base-300">
-            {experiences.map((exp, i) => (
-              <Reveal key={i} delay={Math.min(i, 3) * 75}>
-                <ExperienceInfo
-                  company={exp.company}
-                  title={exp.title}
-                  subtitle={exp.subtitle}
-                  description={exp.description}
-                  date={exp.date}
-                  isActive={exp.isActive}
-                  techStack={exp.techStack}
-                />
-              </Reveal>
-            ))}
-          </div>
+          <ExperienceTimeline experiences={experiences} />
         </div>
       </section>
 
