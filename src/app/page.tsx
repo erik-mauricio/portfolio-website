@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import Chip from "./component-library/Chip";
 import ExperienceTimeline from "./component-library/ExperienceTimeline";
+import Footer from "./component-library/Footer";
 import ProjectsSection from "./component-library/ProjectsSection";
 import { useTheme } from "./context/ThemeContext";
 import { experiences } from "./data/experiences";
@@ -218,34 +219,7 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="footer footer-center w-full bg-base-200 px-8 py-16">
-          <div className="max-w-4xl mx-auto flex flex-col items-center gap-6">
-            <p className="uppercase tracking-widest text-sm text-base-content/60">
-              Erik Mauricio
-            </p>
-            <div className="w-12 border-t border-base-300" />
-            <nav className="flex items-center gap-8 text-sm text-base-content/70">
-              {[
-                { label: "GitHub", href: "https://github.com/erik-mauricio" },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/erikmauricio/",
-                },
-                { label: "Email", href: "mailto:em882@cornell.edu" },
-                { label: "Resume", href: "/images/Erik_Mauricio_Resume.pdf" },
-              ].map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  className="link link-hover min-h-11 flex items-center focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded"
-                >
-                  {label}
-                </a>
-              ))}
-            </nav>
-            <p className="text-sm text-base-content/60">© 2026 Erik Mauricio</p>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   );
