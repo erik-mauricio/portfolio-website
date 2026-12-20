@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Nunito } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./context/ThemeContext";
 
@@ -8,10 +8,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-display-sg",
+  variable: "--font-display-face",
   display: "swap",
 });
 
@@ -57,7 +56,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dusk"
-      className={`${inter.className} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${inter.className} ${nunito.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-base-100 text-base-content">
         <ThemeProvider>{children}</ThemeProvider>

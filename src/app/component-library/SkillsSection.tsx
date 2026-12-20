@@ -23,10 +23,10 @@ export default function SkillsSection() {
       <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-3 lg:gap-10">
         {groups.map(({ label, items }, i) => (
           <Reveal key={label} delay={Math.min(i, 3) * 75}>
-            <p className="mb-2 font-bold text-base-content/80">{label}</p>
+            <p className="mb-2 font-bold text-primary">{label}</p>
             <div className="flex flex-wrap gap-2">
               {items.map((item) => (
-                <Chip skill={item} key={item} />
+                <Chip skill={item} key={item} variant="skill" />
               ))}
             </div>
           </Reveal>

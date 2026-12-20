@@ -72,7 +72,7 @@
 }
 
 @theme inline {
-  --font-display: var(--font-display-sg);
+  --font-display: var(--font-display-face);
 }
 
 html {
