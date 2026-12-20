@@ -1,10 +1,9 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 
-import Card from "./component-library/Card";
 import Chip from "./component-library/Chip";
 import ExperienceInfo from "./component-library/ExperienceInfo";
+import ProjectsSection from "./component-library/ProjectsSection";
 import Reveal from "./component-library/Reveal";
 import { useTheme } from "./context/ThemeContext";
 
@@ -91,80 +90,6 @@ export default function Home() {
         "Secured 4 corporate sponsorships and planned 3 recruiting and professional development events through outreach to 80+ companies.",
       ],
       techStack: [],
-    },
-  ];
-
-  const projects = [
-    {
-      title: "Sports Discovery Engine",
-      description:
-        "Full-stack sports discovery engine that interprets natural-language queries through a hybrid BM25/SVD/RAG pipeline, beating the strongest lexical baseline by 24.6% higher NDCG@10.",
-      date: "Feb. 2025 – Present",
-      techStack: [
-        "Next.js",
-        "TypeScript",
-        "Python",
-        "PyTest",
-        "BM25",
-        "SVD/LSA",
-        "RAG",
-      ],
-      github: "https://github.com/moonlightplague/4300-Sports-Team-Finder",
-      live: "https://sports-team-finder.4300showcase.infosci.cornell.edu/",
-      imageURI: "/images/sportsteamfinder.png",
-    },
-    {
-      title: "LeetCode Agent",
-      description:
-        "CLI tool powered by the Claude API that logs LeetCode attempts, identifies weak topics, and recommends what to practice next.",
-      date: "June 2025 – Aug. 2025",
-      techStack: ["Python", "Claude API"],
-      github: "https://github.com/erik-mauricio/leetcode-agent",
-      live: "",
-      imageURI: "/images/leetcode-agent.png",
-    },
-    {
-      title: "Rethink Food",
-      description:
-        "Full-stack interactive map platform visualizing NYC meal supply chains across 204 partner organizations, serving 30,000 meals weekly across all five boroughs.",
-      date: "June 2025 – Aug. 2025",
-      techStack: [
-        "Next.js",
-        "PostgreSQL",
-        "SupaBase",
-        "Tailwind CSS",
-        "Mapbox GL",
-      ],
-      github: "https://github.com/cornellh4i/Rethink-Food",
-      live: "https://www.rethinkfood.org/",
-      imageURI: "/images/rethink.png",
-    },
-    {
-      title: "Tiempos Perfectos",
-      description:
-        "Full-stack adaptive English-learning app that models learner mastery with Bayesian Knowledge Tracing and adapts real-time AI speaking practice via FastAPI WebSockets.",
-      date: "June 2025 – Aug. 2025",
-      techStack: [
-        "React",
-        "Tailwind CSS",
-        "Python",
-        "FastAPI",
-        "SQLAlchemy",
-        "PostgreSQL",
-      ],
-      github: "https://github.com/erik-mauricio/tiempos-perfectos",
-      live: "",
-      imageURI: "/images/tiemposperfectos.png",
-    },
-    {
-      title: "Pelvic Health Association",
-      description:
-        "Centralized web platform serving as PPAC's digital hub for pelvic pain resources, provider directories, educational content, and community events at Cornell.",
-      date: "June 2025 – Aug. 2025",
-      techStack: ["React", "MongoDB", "Express.js", "Node.js", "SCSS"],
-      github: "https://github.com/cornellh4i/PPAC",
-      live: "",
-      imageURI: "/images/ppac.png",
     },
   ];
 
@@ -328,68 +253,7 @@ export default function Home() {
       </section>
 
       <main className="w-full bg-base-100 font-sans transition-colors">
-        <section id="projects" className="w-full px-8 py-16">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="font-display font-bold text-4xl mb-2 text-base-content">
-              What I&apos;ve Built
-            </h2>
-            <div className="flex flex-wrap gap-4">
-              {projects.map((project, i) => (
-                <Reveal
-                  key={i}
-                  delay={(i % 2) * 100}
-                  className="w-full lg:w-[calc(50%-0.5rem)] flex"
-                >
-                  <Card className="flex-1">
-                    <div className="flex h-full flex-col">
-                      <div className="relative aspect-video w-full bg-base-200">
-                        <Image
-                          src={project.imageURI}
-                          alt={`${project.title} preview`}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col gap-3 p-6">
-                        <h3 className="card-title font-display text-base text-base-content">
-                          {project.title}
-                        </h3>
-                        <p className="text-base leading-relaxed text-base-content/80">
-                          {project.description}
-                        </p>
-                        <div className="flex flex-wrap gap-1">
-                          {project.techStack.map((tech, j) => (
-                            <Chip skill={tech} key={j} />
-                          ))}
-                        </div>
-                        <div className="card-actions mt-auto pt-1">
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn btn-outline btn-sm"
-                          >
-                            Github
-                          </a>
-                          {project.live && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="btn btn-outline btn-sm"
-                            >
-                              Live
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </Card>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProjectsSection />
 
         <section id="skills" className="w-full px-8 py-16">
           <div className="max-w-4xl mx-auto">
