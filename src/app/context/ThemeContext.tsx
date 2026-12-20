@@ -1,16 +1,16 @@
 "use client";
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
-type Theme = "oxford" | "sand";
+type Theme = "dusk" | "ink";
 const THEME_KEY = "theme";
 
 const isTheme = (value: string | null): value is Theme =>
-  value === "oxford" || value === "sand";
+  value === "dusk" || value === "ink";
 
 const getThemeSnapshot = (): Theme => {
-  if (typeof window === "undefined") return "oxford";
+  if (typeof window === "undefined") return "dusk";
   const stored = window.localStorage.getItem(THEME_KEY);
-  return isTheme(stored) ? stored : "oxford";
+  return isTheme(stored) ? stored : "dusk";
 };
 
 const subscribe = (callback: () => void) => {
@@ -30,12 +30,12 @@ const subscribe = (callback: () => void) => {
 };
 
 const ThemeContext = createContext<{ theme: Theme; toggleTheme: () => void }>({
-  theme: "oxford",
+  theme: "dusk",
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const theme = useSyncExternalStore<Theme>(subscribe, getThemeSnapshot, () => "oxford");
+  const theme = useSyncExternalStore<Theme>(subscribe, getThemeSnapshot, () => "dusk");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -45,7 +45,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggleTheme = () => {
     if (typeof window === "undefined") return;
 
-    const nextTheme: Theme = theme === "oxford" ? "sand" : "oxford";
+    const nextTheme: Theme = theme === "dusk" ? "ink" : "dusk";
     window.localStorage.setItem(THEME_KEY, nextTheme);
     window.dispatchEvent(new Event("theme-change"));
   };

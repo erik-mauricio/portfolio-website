@@ -1,32 +1,32 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: sand --default, oxford --prefersdark;
+  themes: ink --default, dusk --prefersdark;
 }
 
 @plugin "daisyui/theme" {
-  name: "sand";
+  name: "ink";
   default: true;
   color-scheme: light;
-  --color-base-100: #F6F1EA;
-  --color-base-200: #EFE7DA;
-  --color-base-300: #E3D7C3;
-  --color-base-content: #3A2E22;
-  --color-primary: #A9754F;
-  --color-primary-content: #FBF7F2;
-  --color-secondary: #B08968;
-  --color-secondary-content: #FBF7F2;
-  --color-accent: #7A8B69;
-  --color-accent-content: #FBF7F2;
-  --color-neutral: #5C4A3A;
-  --color-neutral-content: #F6F1EA;
-  --color-info: #6E8FAE;
-  --color-info-content: #F6F1EA;
-  --color-success: #7A9D6F;
-  --color-success-content: #1D2A17;
+  --color-base-100: #F5F8FC;
+  --color-base-200: #DEEBF9;
+  --color-base-300: #C9D7E9;
+  --color-base-content: #1B2845;
+  --color-primary: #335C81;
+  --color-primary-content: #F5F8FC;
+  --color-secondary: #1C5AA1;
+  --color-secondary-content: #F5F8FC;
+  --color-accent: #65AFFF;
+  --color-accent-content: #1B2845;
+  --color-neutral: #1B2845;
+  --color-neutral-content: #F5F8FC;
+  --color-info: #3C6294;
+  --color-info-content: #F5F8FC;
+  --color-success: #3F7D5A;
+  --color-success-content: #F5F8FC;
   --color-warning: #D9A441;
   --color-warning-content: #2A1D07;
-  --color-error: #BF5B4D;
-  --color-error-content: #FBF7F2;
+  --color-error: #B83A32;
+  --color-error-content: #F5F8FC;
   --radius-selector: 1rem;
   --radius-field: 0.5rem;
   --radius-box: 0.75rem;
@@ -38,29 +38,29 @@
 }
 
 @plugin "daisyui/theme" {
-  name: "oxford";
+  name: "dusk";
   prefersdark: true;
   color-scheme: dark;
-  --color-base-100: #0D1B2A;
-  --color-base-200: #152536;
-  --color-base-300: #1B263B;
-  --color-base-content: #E0E1DD;
-  --color-primary: #415A77;
-  --color-primary-content: #F5F6F5;
-  --color-secondary: #778DA9;
-  --color-secondary-content: #0D1B2A;
-  --color-accent: #5C8374;
-  --color-accent-content: #0D1B2A;
-  --color-neutral: #1B263B;
-  --color-neutral-content: #E0E1DD;
-  --color-info: #6E9CC4;
-  --color-info-content: #0D1B2A;
-  --color-success: #6FA98C;
-  --color-success-content: #0D1B2A;
-  --color-warning: #D9A86C;
-  --color-warning-content: #0D1B2A;
-  --color-error: #C1666B;
-  --color-error-content: #0D1B2A;
+  --color-base-100: #29344A;
+  --color-base-200: #33415C;
+  --color-base-300: #4D628B;
+  --color-base-content: #EAEBEE;
+  --color-primary: #79BBFC;
+  --color-primary-content: #141A25;
+  --color-secondary: #A0AECB;
+  --color-secondary-content: #141A25;
+  --color-accent: #C3E0FE;
+  --color-accent-content: #141A25;
+  --color-neutral: #1E2737;
+  --color-neutral-content: #EAEBEE;
+  --color-info: #79BBFC;
+  --color-info-content: #141A25;
+  --color-success: #7FC69B;
+  --color-success-content: #141A25;
+  --color-warning: #E2B33C;
+  --color-warning-content: #141A25;
+  --color-error: #E58C80;
+  --color-error-content: #141A25;
   --radius-selector: 1rem;
   --radius-field: 0.5rem;
   --radius-box: 0.75rem;
@@ -83,4 +83,38 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* ---------- Sticker hero ---------- */
+
+@theme inline {
+  --font-hand: var(--font-hand-gaegu);
+}
+
+/* Faint paper grain, works on both themes */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ragged edges for the title band */
+.torn-paper {
+  clip-path: polygon(
+    1% 12%, 6% 4%, 13% 9%, 21% 2%, 30% 7%, 38% 1%, 47% 6%, 56% 0%, 65% 6%,
+    73% 2%, 82% 8%, 90% 2%, 97% 9%, 100% 30%, 98% 52%, 100% 76%, 97% 93%,
+    89% 98%, 80% 93%, 71% 100%, 62% 95%, 53% 100%, 44% 94%, 35% 99%, 26% 94%,
+    17% 100%, 9% 94%, 2% 97%, 0% 78%, 2% 55%, 0% 32%
+  );
+}
+
+/* White die-cut outline plus a soft shadow, like a sticker */
+.sticker {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(0 6px 6px rgb(0 0 0 / 0.28));
+}
+
+.me-disc {
+  box-shadow:
+    0 0 0 5px #f6ebdd,
+    0 10px 20px rgb(0 0 0 / 0.3);
 }

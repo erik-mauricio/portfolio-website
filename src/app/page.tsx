@@ -7,12 +7,11 @@ import Chip from "./component-library/Chip";
 import ExperienceInfo from "./component-library/ExperienceInfo";
 import Reveal from "./component-library/Reveal";
 import { useTheme } from "./context/ThemeContext";
-import { profileLinks } from "./data/profile";
 
 export default function Home() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const isDark = theme === "oxford";
+  const isDark = theme === "dusk";
 
   const languages = [
     "Python",
@@ -169,7 +168,7 @@ export default function Home() {
     },
   ];
 
-  const navLinks = ["About", "Skills", "Projects", "Experience"];
+  const navLinks = ["Skills", "Projects", "Experience"];
 
   return (
     <>
@@ -300,56 +299,6 @@ export default function Home() {
           ))}
         </ul>
       )}
-
-      <section
-        id="about"
-        className="w-full bg-base-100 px-4 pb-16 pt-24 transition-colors sm:px-8 md:pt-28"
-      >
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-          <div className="avatar">
-            <div className="w-28 rounded-full ring-2 ring-base-300 ring-offset-4 ring-offset-base-100 sm:w-32">
-              <Image
-                src="/images/headshot.jpg"
-                alt="Erik Mauricio"
-                width={256}
-                height={256}
-                priority
-              />
-            </div>
-          </div>
-          <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-base-content sm:text-3xl">
-              Hii, I&apos;m Erik!!!
-            </h1>
-          </div>
-          <p className="text-base leading-relaxed text-base-content/80 sm:text-lg">
-            I&apos;m a Computer Science junior at Cornell University minoring in
-            Information Science with a concentration in Interactive
-            Technologies. I like working in the intersection of AI, NLP, and
-            full-stack engineering by building backend systems, retrieval
-            pipelines, and LLM-integrated products. Outside of engineering, I
-            serve as Corporate Chair for my SHPE chapter, go to the gym, watch
-            FC Barcelona, and listen to Drake. Currently, I&apos;m seeking a
-            Winter/Summer 2027 internship in software engineering.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-            {profileLinks.map(
-              ({ label, accessibleLabel, href, icon: Icon, external }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={accessibleLabel}
-                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="link link-hover flex items-center gap-1.5 text-sm text-base-content/70"
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                  {label}
-                </a>
-              ),
-            )}
-          </div>
-        </div>
-      </section>
 
       <section
         id="experience"
