@@ -80,14 +80,14 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${EMAIL}`}
-                className="link link-hover font-mono text-base font-bold text-primary"
+                className="link link-hover inline-flex items-center font-mono text-base font-bold text-primary max-sm:min-h-11"
               >
                 {EMAIL}
               </a>
               <button
                 type="button"
                 onClick={copyEmail}
-                className="btn btn-outline btn-xs rounded-full font-mono font-normal"
+                className="btn btn-outline btn-xs max-sm:[--size:2.75rem] rounded-full font-mono text-xs font-normal max-sm:px-4"
                 aria-label={copied ? "Email copied" : "Copy email address"}
               >
                 {copied ? "copied ✓" : "copy"}
@@ -109,7 +109,7 @@ export default function Footer() {
                 aria-label={label}
                 title={label}
                 {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                className="btn btn-circle btn-outline transition-transform hover:-translate-y-0.5"
+                className="btn btn-circle btn-outline max-sm:[--size:2.75rem] transition-transform hover:-translate-y-0.5"
               >
                 <Icon className="size-5" aria-hidden="true" />
               </a>

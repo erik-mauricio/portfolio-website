@@ -52,7 +52,7 @@ export default function ProjectsSection() {
               aria-selected={view === v}
               aria-controls="projects-view"
               onClick={() => setView(v)}
-              className={`tab font-mono lowercase ${view === v ? "tab-active" : ""}`}
+              className={`tab font-mono max-sm:h-11 lowercase ${view === v ? "tab-active" : ""}`}
             >
               {v}
             </button>

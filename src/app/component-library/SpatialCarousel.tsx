@@ -308,7 +308,7 @@ export default function SpatialCarousel({ projects }: { projects: Project[] }) {
         <button
           type="button"
           onClick={() => step(-1)}
-          className="btn btn-circle btn-ghost btn-sm"
+          className="btn btn-circle btn-ghost btn-sm max-sm:[--size:2.75rem]"
           aria-label="Previous project"
         >
           ←
@@ -316,7 +316,7 @@ export default function SpatialCarousel({ projects }: { projects: Project[] }) {
         <button
           type="button"
           onClick={() => step(1)}
-          className="btn btn-circle btn-ghost btn-sm"
+          className="btn btn-circle btn-ghost btn-sm max-sm:[--size:2.75rem]"
           aria-label="Next project"
         >
           →

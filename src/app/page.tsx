@@ -19,6 +19,12 @@ export default function Home() {
 
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only rounded-full bg-primary text-sm font-medium text-primary-content focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:px-5 focus:py-3"
+      >
+        Skip to content
+      </a>
       <div className="sticky top-0 z-50 hidden md:flex w-full justify-center bg-base-100/90 px-4 py-3 backdrop-blur transition-colors">
         <div className="navbar w-auto rounded-full border border-base-300 bg-base-200 px-3 py-1">
           <div className="navbar-center">
@@ -69,7 +75,7 @@ export default function Home() {
           </span>
         </div>
         <div className="navbar-end gap-1">
-          <label className="swap swap-rotate btn btn-ghost btn-circle">
+          <label className="swap swap-rotate btn btn-ghost btn-circle size-11">
             <input
               type="checkbox"
               checked={isDark}
@@ -94,7 +100,7 @@ export default function Home() {
           <button
             onClick={() => setMenuOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="btn btn-ghost btn-circle"
+            className="btn btn-ghost btn-circle size-11"
           >
             {menuOpen ? (
               <svg
@@ -147,7 +153,7 @@ export default function Home() {
         </ul>
       )}
 
-      <main className="w-full bg-base-100 font-sans transition-colors">
+      <main id="main" tabIndex={-1} className="w-full outline-none bg-base-100 font-sans transition-colors">
         <Hero />
         <SkillsSection />
         <Section id="experience" title="What I've done">
